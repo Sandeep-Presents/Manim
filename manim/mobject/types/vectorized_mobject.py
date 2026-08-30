@@ -483,7 +483,7 @@ class VMobject(Mobject):
 
     def scale(
         self,
-        scale_factor: float,
+        factor: float,
         scale_stroke: bool = False,
         *,
         about_point: Point3DLike | None = None,
@@ -543,15 +543,17 @@ class VMobject(Mobject):
             for mob in self.get_family():
                 if isinstance(mob, VMobject):
                     mob.set_stroke(
-                        width=abs(scale_factor) * mob.get_stroke_width(),
+                        width=abs(factor) * mob.get_stroke_width(),
                         family=False,
                     )
                     mob.set_stroke(
-                        width=abs(scale_factor) * mob.get_stroke_width(background=True),
+                        width=abs(factor) * mob.get_stroke_width(background=True),
                         background=True,
                         family=False,
                     )
-        super().scale(scale_factor, about_point=about_point, about_edge=about_edge)
+        super().scale(
+            factor, scale_stroke, about_point=about_point, about_edge=about_edge
+        )
         return self
 
     def fade(self, darkness: float = 0.5, family: bool = True) -> Self:
@@ -791,10 +793,6 @@ class VMobject(Mobject):
             submob.shade_in_3d = value
             if z_index_as_group:
                 submob.z_index_group = self
-        return self
-
-    def set_points(self, points: Point3DLike_Array) -> Self:
-        self.points: Point3D_Array = np.array(points)
         return self
 
     def resize_points(
